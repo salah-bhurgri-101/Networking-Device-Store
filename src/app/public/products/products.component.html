@@ -1,0 +1,135 @@
+<div class="products-page">
+
+  <!-- HERO -->
+  <section class="products-hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Premium Store</span>
+        <h1>Explore Our Products</h1>
+        <p>
+          Hand-picked collections with quality, performance,
+          and style in mind.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>{{ products.length }}+</strong>
+          <span>Products</span>
+        </div>
+        <div class="stat">
+          <strong>{{ categories.length }}</strong>
+          <span>Categories</span>
+        </div>
+        <div class="stat">
+          <strong>4.8★</strong>
+          <span>Avg Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER SIDEBAR + GRID -->
+  <section class="products-body">
+    <div class="container body-grid">
+
+      <!-- FILTER SIDEBAR -->
+      <aside class="filters-panel">
+
+        <h3>Filters</h3>
+
+        <!-- SEARCH -->
+        <div class="filter-group">
+          <label>Search</label>
+          <input
+            type="text"
+            placeholder="Search products"
+            [(ngModel)]="searchText"
+            (input)="applyFilters()"
+          />
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="filter-group">
+          <label>Category</label>
+          <div class="category-list">
+            <button
+              *ngFor="let cat of categories"
+              [class.active]="selectedCategory === cat"
+              (click)="selectCategory(cat)">
+              {{ cat }}
+            </button>
+          </div>
+        </div>
+
+        <!-- PRICE -->
+        <div class="filter-group">
+          <label>Max Price: ${{ maxPrice }}</label>
+          <input
+            type="range"
+            min="0"
+            max="500"
+            step="10"
+            [(ngModel)]="maxPrice"
+            (change)="applyFilters()" />
+        </div>
+
+        <!-- RATING -->
+        <div class="filter-group">
+          <label>Minimum Rating</label>
+          <select [(ngModel)]="minRating" (change)="applyFilters()">
+            <option value="0">All</option>
+            <option value="4">4★ & up</option>
+            <option value="3">3★ & up</option>
+          </select>
+        </div>
+
+        <!-- STOCK -->
+        <div class="filter-group checkbox">
+          <label>
+            <input type="checkbox" [(ngModel)]="inStockOnly" (change)="applyFilters()" />
+            In Stock Only
+          </label>
+        </div>
+
+        <button class="reset-btn" (click)="resetFilters()">
+          Reset Filters
+        </button>
+
+      </aside>
+
+      <!-- PRODUCTS AREA -->
+      <div class="products-area">
+
+        <!-- SORT BAR -->
+        <div class="top-bar">
+          <span>{{ filteredProducts.length }} Products Found</span>
+
+          <select [(ngModel)]="sortOption" (change)="applyFilters()">
+            <option value="default">Sort</option>
+            <option value="priceLow">Price ↑</option>
+            <option value="priceHigh">Price ↓</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        <!-- GRID -->
+        <div class="products-grid">
+          <app-product-card
+            *ngFor="let product of filteredProducts"
+            [product]="product">
+          </app-product-card>
+        </div>
+
+        <!-- EMPTY -->
+        <div class="empty" *ngIf="filteredProducts.length === 0">
+          <h3>No products match your filters</h3>
+          <p>Try resetting or adjusting criteria.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,58 @@
+
+<div class="product-card">
+  <a [routerLink]="['/product', product.slug || product.id]" class="card-link">
+    <!-- Product Image -->
+    <div class="card-image">
+      <img [src]="product.image" [alt]="product.name" />
+      
+      <!-- Badges -->
+      <div class="badges">
+        <span *ngIf="product.badge" class="badge badge-special">{{ product.badge }}</span>
+        <span *ngIf="discountPercentage" class="badge badge-discount">-{{ discountPercentage }}%</span>
+        <span *ngIf="!product.inStock" class="badge badge-out-of-stock">Out of Stock</span>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn" title="Add to Wishlist" (click)="$event.preventDefault()">
+          <span>❤️</span>
+        </button>
+        <button class="action-btn" title="Quick View" (click)="$event.preventDefault()">
+          <span>👁️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Content -->
+    <div class="card-content">
+      <!-- Category -->
+      <span class="product-category">{{ product.category }}</span>
+
+      <!-- Product Name -->
+      <h3 class="product-name">{{ product.name }}</h3>
+
+      <!-- Product Description -->
+      <p class="product-description">{{ product.description }}</p>
+
+      <!-- Rating -->
+      <div class="rating">
+        <div class="stars">
+          <span *ngFor="let filled of starArray" [class.filled]="filled" class="star">★</span>
+        </div>
+        <span class="review-count">({{ product.reviewCount }})</span>
+      </div>
+
+      <!-- Price -->
+      <div class="price-section">
+        <div class="price-wrapper">
+          <span class="current-price">${{ product.price.toFixed(2) }}</span>
+          <span *ngIf="product.originalPrice" class="original-price">${{ product.originalPrice.toFixed(2) }}</span>
+        </div>
+        <button class="add-to-cart-btn" [disabled]="!product.inStock" (click)="$event.preventDefault()">
+          <span *ngIf="product.inStock">🛒 Add to Cart</span>
+          <span *ngIf="!product.inStock">Out of Stock</span>
+        </button>
+      </div>
+    </div>
+  </a>
+</div>

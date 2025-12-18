@@ -1,0 +1,69 @@
+<nav class="navbar">
+  <div class="navbar-container">
+
+    <!-- BRAND -->
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <span class="logo-icon">🛒</span>
+      <span class="logo-text">MyStore</span>
+    </a>
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      class="mobile-toggle"
+      (click)="toggleMenu()"
+      [class.active]="isMenuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- MENU -->
+    <div class="navbar-menu" [class.active]="isMenuOpen">
+      <ul class="navbar-links">
+
+        <!-- LEFT LINKS -->
+        <li>
+          <a routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }"
+             (click)="closeMenu()">
+            🏠 Home
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+            ℹ️ About
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">
+            📦 Products
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+            ✉️ Contact
+          </a>
+        </li>
+
+        <!-- AUTH -->
+        <li class="auth login">
+          <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">
+            🔐 Login
+          </a>
+        </li>
+
+        <li class="auth signup">
+          <a routerLink="/signup" (click)="closeMenu()">
+            ✍️ Sign Up
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

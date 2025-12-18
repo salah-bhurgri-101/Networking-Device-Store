@@ -1,0 +1,49 @@
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to MyStore</h1>
+      <p class="hero-subtitle">
+        Discover amazing products across all categories
+      </p>
+      <button class="hero-button">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Browse Categories</h2>
+        <p class="section-description">
+          Explore our wide range of product categories
+        </p>
+      </div>
+
+      <div class="categories-carousel">
+        <div class="carousel-track">
+          <app-category-card
+            *ngFor="let category of categories"
+            [category]="category"
+          >
+          </app-category-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-description">Check out our best-selling products</p>
+      </div>
+
+      <div class="products-grid">
+        <app-product-card *ngFor="let product of products" [product]="product">
+        </app-product-card>
+      </div>
+    </div>
+  </section>
+</div>

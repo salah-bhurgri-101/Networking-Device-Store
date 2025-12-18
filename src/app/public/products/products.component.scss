@@ -1,0 +1,164 @@
+.products-page {
+  background: #f5f6fa;
+}
+
+/* HERO */
+.products-hero {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 110px 20px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 46px;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.hero-text p {
+  font-size: 18px;
+  opacity: 0.95;
+  max-width: 500px;
+}
+
+.badge {
+  background: rgba(255,255,255,0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 25px;
+}
+
+.stat {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.stat strong {
+  font-size: 26px;
+  display: block;
+}
+
+/* BODY */
+.products-body {
+  padding: 70px 0;
+}
+
+.body-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+}
+
+/* FILTER PANEL */
+.filters-panel {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  height: fit-content;
+}
+
+.filters-panel h3 {
+  margin-bottom: 25px;
+}
+
+.filter-group {
+  margin-bottom: 22px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-list button {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.category-list button.active {
+  background: #667eea;
+  color: #fff;
+  border-color: #667eea;
+}
+
+.reset-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 30px;
+  border: none;
+  background: #e74c3c;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* PRODUCTS AREA */
+.products-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.empty {
+  text-align: center;
+  margin-top: 80px;
+  color: #777;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-grid,
+  .body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+}
